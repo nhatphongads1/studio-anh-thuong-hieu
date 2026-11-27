@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ảnh Thương Hiệu</title>
+<meta name="description" content="Tạo ảnh thương hiệu cá nhân có tiêu đề và huy hiệu chỉ trong vài giây.">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm3 11h10l-3.2-4.2-2.4 3-1.6-2L7 16zm1.5-7.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Studio Ảnh Thương Hiệu</div>
+      <div class="brand-sub">Ảnh đăng bài chuẩn thương hiệu trong vài giây</div>
+    </div>
+  </div>
+  <div class="privacy" title="Ảnh không rời khỏi máy của bạn">
+    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>
+    <span>Ảnh xử lý ngay trên máy, không tải lên mạng</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ===== BẢNG ĐIỀU KHIỂN ===== -->
+  <aside class="panel">
+    <section class="step">
+      <h2><span class="num">1</span> Ảnh của bạn</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="drop-empty" id="dropEmpty">
+          <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2zm-6-.17 2.59-2.58L17 11.66 12 16.66l-5-5 1.41-1.41L11 12.83V3h2v9.83z" transform="rotate(180 12 12)"/></svg>
+          <strong>Kéo ảnh vào đây hoặc bấm để chọn</strong>
+          <span>JPG, PNG, WEBP · ảnh chân dung, sản phẩm, lớp học…</span>
+        </div>
+        <div class="drop-filled" id="dropFilled" hidden>
+          <img id="thumb" alt="Ảnh đã chọn">
+          <div class="drop-meta">
+            <strong id="fileName">anh.jpg</strong>
+            <span id="fileSize"></span>
+            <span class="link">Đổi ảnh khác</span>
+          </div>
+        </div>
+      </label>
+      <button class="ghost small" id="btnSample" type="button">Chưa có ảnh? Dùng thử ảnh mẫu</button>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span> Nội dung <em>(không bắt buộc)</em></h2>
+      <textarea id="content" rows="5" placeholder="Dán bài viết, caption hoặc ý chính của bạn vào đây. AI sẽ lọc ra câu đắt nhất để đặt lên ảnh.&#10;&#10;Để trống: AI tự gợi ý tiêu đề theo chủ đề bên dưới."></textarea>
+      <div class="hint" id="contentHint">Để trống → AI gợi ý theo chủ đề</div>
+      <div class="chips" id="themes" role="radiogroup" aria-label="Chủ đề"></div>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span> Thương hiệu</h2>
+      <label class="field">
+        <span>Chữ trên huy hiệu (tên, trang, website)</span>
+        <input type="text" id="badge" maxlength="40" placeholder="vd: Thầy Phong · AI cho giáo viên">
+      </label>
+      <div class="field">
+        <span>Màu nhấn cho từ khoá</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">4</span> Khổ ảnh &amp; số lượng</h2>
+      <div class="seg" id="formats" role="radiogroup" aria-label="Khổ ảnh"></div>
+      <div class="seg qty" id="qty" role="radiogroup" aria-label="Số lượng ảnh"></div>
+    </section>
+
+    <button class="primary" id="btnCreate" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+      Tạo ảnh thương hiệu
+    </button>
+  </aside>
+
+  <!-- ===== KHU KẾT QUẢ ===== -->
+  <section class="stage">
+    <div class="stage-head">
+      <div>
+        <h1>Ảnh của bạn</h1>
+        <p id="stageSub">Tải ảnh lên, bấm <b>Tạo ảnh thương hiệu</b> — xong là tải về đăng ngay.</p>
+      </div>
+      <button class="ghost" id="btnDownloadAll" type="button" hidden>Tải tất cả</button>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <div class="empty-art" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-img"></div>
+          <div class="mock-l1"></div>
+          <div class="mock-l2"></div>
+          <div class="mock-badge"></div>
+        </div>
+      </div>
+      <h3>Ba bước là có ảnh đăng bài</h3>
+      <ol>
+        <li>Tải ảnh của bạn lên</li>
+        <li>Dán nội dung — hoặc để AI tự gợi ý</li>
+        <li>Bấm tạo, sửa chữ nếu muốn, tải về</li>
+      </ol>
+    </div>
+
+    <div class="loading" id="loading" hidden>
+      <div class="spinner"></div>
+      <span id="loadingText">AI đang đọc nội dung và chọn tiêu đề…</span>
+    </div>
+
+    <div class="results" id="results"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="cardTpl">
+  <article class="card">
+    <div class="canvas-wrap"><canvas></canvas></div>
+    <div class="card-body">
+      <div class="why"></div>
+      <label class="field">
+        <span>Tiêu đề trên ảnh <small>— bọc **cụm từ** để tô màu</small></span>
+        <textarea class="headline" rows="2" maxlength="90"></textarea>
+      </label>
+      <div class="card-actions">
+        <button class="ghost small btn-next" type="button">↻ Gợi ý khác</button>
+        <button class="primary small btn-dl" type="button">Tải ảnh về</button>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="engine.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
