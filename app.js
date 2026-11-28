@@ -183,6 +183,7 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       bao("Đã tải ảnh về máy ✓");
+      if (window.moiVaoNhom) window.moiVaoNhom();
     }, "image/jpeg", 0.95);
   }
   $("#btnDownloadAll").onclick = () => st.the.forEach((t, i) => setTimeout(() => taiVe(t, i + 1), i * 400));
