@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ảnh Thương Hiệu – Bảng giá</title>
+<meta name="description" content="Tạo ảnh thương hiệu cá nhân có tiêu đề và huy hiệu trong vài giây. Gói Thường miễn phí, gói PRO 99K.">
+<style>
+:root{
+  --blue:#1E5BD8; --blue-2:#3B7BFF; --blue-dark:#0F3A99; --blue-soft:#EAF1FF;
+  --bg:#F3F6FB; --card:#FFFFFF; --text:#0F1B33; --muted:#5B6B86; --line:#DDE5F2;
+  --shadow:0 1px 2px rgba(15,27,51,.06),0 10px 30px rgba(15,27,51,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+.topbar{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; text-decoration:none; min-width:0}
+.logo{width:36px; height:36px; border-radius:10px; flex:none; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,var(--blue-2),var(--blue-dark))}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:700; text-decoration:none; border:1.5px solid transparent; white-space:nowrap; transition:.15s}
+.btn-main{background:linear-gradient(135deg,var(--blue-2),var(--blue)); color:#fff; box-shadow:0 8px 22px rgba(30,91,216,.3)}
+.btn-main:hover{filter:brightness(1.07); transform:translateY(-1px)}
+.btn-line{border-color:var(--line); background:#fff; color:var(--text)}
+.btn-line:hover{border-color:var(--blue); color:var(--blue)}
+.btn-sm{padding:9px 14px; font-size:14px}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
+.tag{display:inline-block; background:var(--blue-soft); color:var(--blue); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px}
+h1{font-size:clamp(32px,5vw,52px); line-height:1.12; margin:16px 0; letter-spacing:-.5px}
+h1 span{color:var(--blue)}
+.lead{font-size:18px; color:var(--muted); margin:0 0 28px; max-width:540px}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+.hero-img{position:relative}
+.hero-img img{display:block; width:100%; max-width:420px; margin:0 auto; border-radius:20px; box-shadow:0 30px 60px rgba(15,27,51,.18)}
+.hero-img .badge{position:absolute; left:0; bottom:28px; background:#fff; border-radius:14px; padding:10px 14px; box-shadow:var(--shadow); font-size:14px; font-weight:700}
+.hero-img .badge small{display:block; font-weight:400; color:var(--muted); font-size:12px}
+
+section.khoi{padding:56px 0; scroll-margin-top:64px}
+h2{font-size:clamp(26px,3.5vw,36px); margin:0 0 8px; text-align:center}
+.sub{color:var(--muted); text-align:center; margin:0 auto 36px; max-width:620px}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow)}
+.num{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-weight:800; color:#fff; background:linear-gradient(135deg,var(--blue-2),var(--blue-dark)); margin-bottom:14px}
+.card h3{margin:0 0 6px; font-size:18px}
+.card p{margin:0; color:var(--muted); font-size:15px}
+
+.prices{display:grid; grid-template-columns:repeat(2,minmax(0,380px)); gap:24px; justify-content:center}
+.price{position:relative; display:flex; flex-direction:column}
+.price.pro{border:2px solid var(--blue); box-shadow:0 20px 50px rgba(30,91,216,.18)}
+.ribbon{position:absolute; top:-13px; right:20px; background:linear-gradient(135deg,var(--blue-2),var(--blue)); color:#fff; font-size:12px; font-weight:800; padding:5px 12px; border-radius:999px}
+.price h3{font-size:20px}
+.gia{font-size:44px; font-weight:900; margin:8px 0 2px; color:var(--text)}
+.gia small{font-size:16px; font-weight:600; color:var(--muted)}
+.price ul{list-style:none; padding:0; margin:18px 0 24px; flex:1}
+.price li{padding:7px 0 7px 30px; position:relative; font-size:15px}
+.price li::before{content:"✓"; position:absolute; left:0; top:7px; width:20px; height:20px; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-weight:800; font-size:12px; display:grid; place-items:center}
+.price .btn{width:100%}
+
+.zalo{background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:#fff; border-radius:24px; padding:40px 28px; text-align:center}
+.zalo h2{color:#fff}
+.zalo p{color:#dbe6ff; margin:0 0 24px}
+.zalo .btn{background:#fff; color:var(--blue-dark)}
+.zalo .so{display:block; margin-top:12px; font-size:14px; color:#dbe6ff}
+footer{padding:28px 0 40px; color:var(--muted); font-size:14px; text-align:center}
+
+.float-zalo{position:fixed; right:16px; bottom:16px; z-index:20; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:var(--blue); color:#fff; font-weight:900; font-size:13px; text-decoration:none; box-shadow:0 10px 24px rgba(30,91,216,.45)}
+
+@media (max-width:860px){
+  .hero{padding:32px 0 24px}
+  .hero .wrap{grid-template-columns:1fr; gap:32px}
+  .steps{grid-template-columns:1fr}
+  .prices{grid-template-columns:1fr}
+  section.khoi{padding:40px 0}
+}
+@media (max-width:480px){
+  .topbar .btn-line{display:none}
+  .cta .btn{flex:1}
+  .brand span{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm3 11h10l-3.2-4.2-2.4 3-1.6-2L7 16zm1.5-7.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg></span>
+      <span>Studio Ảnh Thương Hiệu</span>
+    </a>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-line btn-sm" href="#bang-gia">Bảng giá</a>
+      <a class="btn btn-main btn-sm" href="./">Mở app</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Dành cho thầy cô, người bán hàng, người làm nội dung</span>
+        <h1>Ảnh đăng bài <span>chuẩn thương hiệu</span> chỉ trong vài giây</h1>
+        <p class="lead">Tải ảnh của bạn lên, dán nội dung hoặc chọn chủ đề. Studio tự đặt tiêu đề nổi bật, tô màu cụm chữ quan trọng và gắn huy hiệu tên bạn. Có ngay ảnh cho Facebook, TikTok, Reels.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="./">Dùng thử miễn phí</a>
+          <a class="btn btn-line" href="https://zalo.me/0793576831" target="_blank" rel="noopener">Nhắn Zalo</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="mau/vi-du.jpg" alt="Ảnh mẫu tạo bằng Studio Ảnh Thương Hiệu" width="1080" height="1350">
+        <div class="badge">Tạo trong 5 giây<small>Khổ 4:5 · có huy hiệu</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="khoi">
+    <div class="wrap">
+      <h2>3 bước là xong</h2>
+      <p class="sub">Không cần biết thiết kế, không cần cài phần mềm. Ảnh xử lý ngay trên máy, không tải lên mạng.</p>
+      <div class="steps">
+        <div class="card"><div class="num">1</div><h3>Tải ảnh của bạn</h3><p>Ảnh chân dung, sản phẩm, lớp học… JPG, PNG hay WEBP đều được.</p></div>
+        <div class="card"><div class="num">2</div><h3>Dán nội dung hoặc chọn chủ đề</h3><p>AI lọc ra câu đắt nhất trong bài viết của bạn, hoặc gợi ý tiêu đề theo 5 chủ đề có sẵn.</p></div>
+        <div class="card"><div class="num">3</div><h3>Tải ảnh về</h3><p>Chọn khổ Facebook 4:5, vuông 1:1 hoặc TikTok/Reels 9:16, rồi tải JPG.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="khoi" id="bang-gia">
+    <div class="wrap">
+      <h2>Bảng giá</h2>
+      <p class="sub">Bắt đầu miễn phí. Cần làm nhiều ảnh mỗi lượt thì nâng cấp PRO.</p>
+      <div class="prices">
+        <div class="card price">
+          <h3>Gói Thường</h3>
+          <div class="gia">0đ</div>
+          <p style="color:var(--muted);margin:0">Miễn phí, dùng ngay</p>
+          <ul>
+            <li>Tạo 1 ảnh mỗi lượt</li>
+            <li>5 chủ đề gợi ý tiêu đề</li>
+            <li>AI lọc câu đắt nhất từ nội dung</li>
+            <li>3 khổ: 4:5, 1:1, 9:16</li>
+            <li>Huy hiệu tên thương hiệu của bạn</li>
+          </ul>
+          <a class="btn btn-line" href="./">Dùng miễn phí</a>
+        </div>
+        <div class="card price pro">
+          <span class="ribbon">ĐỀ XUẤT</span>
+          <h3>Gói PRO</h3>
+          <div class="gia">99K</div>
+          <p style="color:var(--muted);margin:0">Liên hệ Zalo để kích hoạt</p>
+          <ul>
+            <li>Mọi tính năng của gói Thường</li>
+            <li>Tạo 2, 3 hoặc 4 ảnh mỗi lượt</li>
+            <li>Hỗ trợ cách dùng qua Zalo</li>
+          </ul>
+          <a class="btn btn-main" href="https://zalo.me/0793576831" target="_blank" rel="noopener">Đăng ký PRO qua Zalo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="khoi" style="padding-top:0">
+    <div class="wrap">
+      <div class="zalo">
+        <h2>Cần hỗ trợ hoặc muốn dùng PRO?</h2>
+        <p>Nhắn Zalo để được hướng dẫn và kích hoạt gói PRO.</p>
+        <a class="btn" href="https://zalo.me/0793576831" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
+        <span class="so">Zalo: 0793 576 831</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Studio Ảnh Thương Hiệu · Thầy Phong – AI cho giáo viên</footer>
+<a class="float-zalo" href="https://zalo.me/0793576831" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+</body>
+</html>
