@@ -184,6 +184,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       bao("Đã tải ảnh về máy ✓");
       if (window.moiVaoNhom) window.moiVaoNhom();
+      if (window.hienGopY) window.hienGopY();
     }, "image/jpeg", 0.95);
   }
   $("#btnDownloadAll").onclick = () => st.the.forEach((t, i) => setTimeout(() => taiVe(t, i + 1), i * 400));

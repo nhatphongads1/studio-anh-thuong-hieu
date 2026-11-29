@@ -6,6 +6,7 @@
   var LINK_ZALO = "https://zalo.me/g/bpdaphoeyvvg4xaaafax";
   var TEN_NHOM = "Cộng đồng Studio AI – Nhật Phong";
   var KHOA = "studio-nhom-moi";
+  window.NHOM_LINKS = { facebook: LINK_NHOM, zalo: LINK_ZALO };
   if (!LINK_NHOM) { window.moiVaoNhom = function () {}; return; }
 
   var css = document.createElement("style");
