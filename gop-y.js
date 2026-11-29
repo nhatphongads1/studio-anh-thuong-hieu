@@ -1,4 +1,4 @@
-/* Bài 6.3 (KOL Mùa 4): nút "Góp ý cho Thầy Phong" hiện sau khi tải ảnh xong.
+/* Bài 6.3 (KOL Mùa 4): nút "Góp ý cho tôi" hiện sau khi tải ảnh xong.
    Dùng link nhóm có sẵn trong nhom.js (window.NHOM_LINKS), không thêm link lạ. */
 (function () {
   "use strict";
@@ -18,7 +18,7 @@
     if (!stage || document.getElementById("gopY")) return;
     var hop = document.createElement("div");
     hop.className = "gopy"; hop.id = "gopY";
-    hop.innerHTML = "<b>💬 Góp ý cho Thầy Phong</b><span>Ảnh dùng được chưa? Chỗ nào cần sửa? Thầy đọc từng góp ý để làm app tốt hơn.</span>";
+    hop.innerHTML = "<b>💬 Góp ý cho tôi</b><span>Ảnh dùng được chưa? Chỗ nào cần sửa? Phong đọc từng góp ý để làm app tốt hơn.</span>";
     function nut(chu, link, lop) {
       var a = document.createElement("a");
       a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = chu;
