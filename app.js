@@ -123,6 +123,20 @@
     } catch (e) { bao("Chưa mở được ảnh mẫu."); }
   };
 
+  // ---------- AI Gemini (bài 6.4): gọi hàm máy chủ /api/goi-y; lỗi/không có key → [] để dùng cách lọc cũ ----------
+  async function hoiAI(noiDung) {
+    try {
+      const r = await fetch("/api/goi-y", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ noiDung, chuDe: BoMay.CHU_DE[st.chuDe].ten }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) return [];
+      const j = await r.json();
+      return Array.isArray(j.goiY) ? j.goiY.filter((g) => g && g.markup) : [];
+    } catch (e) { return []; }
+  }
+
   // ---------- tạo ảnh ----------
   $("#btnCreate").onclick = async () => {
     if (!st.img) { bao("Bước 1: tải ảnh của bạn lên trước nhé."); drop.focus(); return; }
@@ -133,7 +147,8 @@
     const nut = $("#btnCreate"); nut.disabled = true;
     $("#emptyState").hidden = true; $("#loading").hidden = false; $("#results").innerHTML = "";
     $("#loadingText").textContent = nd ? "AI đang đọc nội dung và chọn câu đắt nhất…" : "AI đang chọn tiêu đề hợp với ảnh…";
-    await new Promise((r) => setTimeout(r, 650));
+    const [ai] = await Promise.all([hoiAI(nd), new Promise((r) => setTimeout(r, 650))]);
+    if (ai.length) goiY = ai.concat(goiY); // có Gemini: câu AI lên trước, câu lọc cũ vẫn giữ để "Gợi ý khác"
     $("#loading").hidden = true; nut.disabled = false;
 
     st.the = [];
